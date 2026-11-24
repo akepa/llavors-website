@@ -9,6 +9,7 @@ import BlogCard from '../../../../components/blog/BlogCard.astro'
 import BlogPagination from '../../../../components/blog/BlogPagination.astro'
 import BlogCategoryFilter from '../../../../components/blog/BlogCategoryFilter.astro'
 import SchemaBreadcrumb from '../../../../components/SchemaBreadcrumb.astro'
+import { BLOG_CATEGORY_DESCRIPTIONS } from '../../../../data/blog-categories'
 import { getTranslations } from '../../../../i18n/index'
 import {
   CATEGORIES,
@@ -65,7 +66,7 @@ const breadcrumbs = [
 <BaseLayout
   lang={lang}
   title={`${categoryLabel} · Mamà Informada`}
-  description={`Articles sobre ${categoryLabel.toLowerCase()} per a famílies.`}
+  description={BLOG_CATEGORY_DESCRIPTIONS[categoryKey].ca}
   canonical={canonicalUrl}
   hreflangs={hreflangs}
   rssHref="/rss.xml"

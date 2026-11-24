@@ -33,6 +33,14 @@ const {
 const SITE = 'https://www.llavorslogopedia.com'
 const rawPath = Astro.url.pathname
 
+// Bing y Google cortan el <title> hacia los 65 caracteres: la marca solo se añade
+// si cabe y si el título no la lleva ya (el índice del blog la incluye).
+const BRAND_SUFFIX = ' | Llavors Logopèdia'
+const TITLE_MAX = 65
+const fullTitle = !title.includes('Llavors') && [...title + BRAND_SUFFIX].length <= TITLE_MAX
+  ? title + BRAND_SUFFIX
+  : title
+
 const resolvedCanonical = canonical ?? `${SITE}${rawPath}`
 const ogImageUrl = `${SITE}${ogImage}`
 
@@ -44,7 +52,7 @@ const esUrl = hreflangs !== undefined
   ? hreflangs.es
   : (lang === 'es' ? resolvedCanonical : `${SITE}/es${rawPath}`)
 ---
-<title>{title} | Llavors Logopèdia</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex, follow" />}
 

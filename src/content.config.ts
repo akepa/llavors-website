@@ -10,6 +10,8 @@ const blog = defineCollection({
   schema: ({ image }) => z.object({
     translationKey: z.string(),
     title: z.string(),
+    // <title> más corto que el H1 cuando el título no cabe en 65 caracteres.
+    seoTitle: z.string().max(65).optional(),
     slug: z.string(),
     description: z.string(),
     excerpt: z.string(),
