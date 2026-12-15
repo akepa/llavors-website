@@ -51,7 +51,7 @@ export const GET: APIRoute = async () => {
     '',
     `- Atención a domicilio en ${business.areaServed.join(' y ')}.`,
     `- ${presencial}`,
-    '- Sesiones online. La primera consulta de valoración es online, dura 30 minutos y es sin compromiso.',
+    '- Sesiones online. La primera consulta es por videollamada, dura 30 minutos y es sin compromiso: sirve para conocerse y orientar a la familia. La valoración se hace en persona, en consulta o a domicilio.',
     '',
     '## Contacto',
     '',
