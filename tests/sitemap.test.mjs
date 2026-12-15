@@ -48,8 +48,10 @@ const article = ({ slug, category = 'funcions-orals', publishedAt, updatedAt, dr
   ].join('\n');
 
 test('el lastmod de un artículo es su updatedAt', () => {
+  const mdx = readFileSync(join(BLOG_DIR, 'es', '2026-04-16-por-que-mi-hijo-babea.mdx'), 'utf8');
+  const updatedAt = mdx.match(/^updatedAt:\s*(\d{4}-\d{2}-\d{2})/m)[1];
   const lastmod = sitemapEntries().get(`${SITE}/es/blog/por-que-mi-hijo-babea/`);
-  assert.ok(lastmod?.startsWith('2026-11-20'), `lastmod: ${lastmod}`);
+  assert.ok(lastmod?.startsWith(updatedAt), `lastmod: ${lastmod}, updatedAt: ${updatedAt}`);
 });
 
 test('el lastmod de un artículo sin updatedAt es su publishedAt', () => {
